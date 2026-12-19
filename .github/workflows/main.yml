@@ -36,6 +36,7 @@ jobs:
           rm -f website/_headers
           touch website/.nojekyll
           test -f website/index.html
+          python3 inject_findxyz_brand.py website/index.html
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3

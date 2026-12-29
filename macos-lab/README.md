@@ -31,3 +31,5 @@ not touch the practice portal files.
 - Package a FindXYZ macOS app (`.app` / `.dmg`)
 - Build the same code for Windows and Linux in one workflow
 - Run tests for FindXYZ tools on every push
+
+First macOS run triggered 29 December 2026.

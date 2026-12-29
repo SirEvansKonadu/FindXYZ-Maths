@@ -1,0 +1,48 @@
+name: FindXYZ macOS Lab
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "macos-lab/**"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-run:
+    name: Build and run on macOS
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Print macOS, Xcode and Swift versions
+        run: |
+          echo "macOS:"
+          sw_vers
+          echo ""
+          echo "Xcode:"
+          xcodebuild -version
+          echo ""
+          echo "Swift:"
+          swift --version
+          echo ""
+          echo "Architecture:"
+          uname -m
+
+      - name: Compile macOS lab program
+        run: |
+          swiftc -O -o findxyz-macos-lab macos-lab/Sources/main.swift
+          file findxyz-macos-lab
+
+      - name: Run macOS lab program
+        run: ./findxyz-macos-lab
+
+      - name: Upload macOS lab program
+        uses: actions/upload-artifact@v4
+        with:
+          name: findxyz-macos-lab-macos-arm64
+          path: findxyz-macos-lab
+          if-no-files-found: error
